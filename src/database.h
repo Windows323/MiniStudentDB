@@ -12,7 +12,7 @@ private:
 public:
     Database(const std::string &filename);
     ~Database();
-    bool execute(const std::string &sql);
+    bool execute(const std::string& sql, int (*callback)(void*, int, char**, char**) = nullptr, void* data = nullptr);
 };
 
 #endif
