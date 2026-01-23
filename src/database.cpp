@@ -1,6 +1,7 @@
 #include "database.h"
 #include <iostream>
 
+//Database构造函数
 Database::Database(const std::string &filename)
 {
     if (sqlite3_open(filename.c_str(), &db) != SQLITE_OK)
@@ -14,15 +15,17 @@ Database::Database(const std::string &filename)
                           "name TEXT NOT NULL,"
                           "age INTEGER,"
                           "score REAL);";
-        execute(sql, nullptr, nullptr);
+        execute(sql);
     }
 }
 
+//Database析构函数
 Database::~Database()
 {
     sqlite3_close(db);
 }
 
+//execute函数负责接收对应的sql语句并执行
 bool Database::execute(const std::string &sql, int (*callback)(void *, int, char **, char **), void *data)
 {
     char *zErrMsg = 0;

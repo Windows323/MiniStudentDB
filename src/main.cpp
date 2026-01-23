@@ -4,14 +4,10 @@
 #include "student.h"
 
 using namespace std;
-int printCallback(void* data, int argc, char** argv, char** azColName) {
-    for (int i = 0; i < argc; i++) {
-        cout << azColName[i] << ": " << (argv[i] ? argv[i] : "NULL") << " | ";
-    }
-    cout << endl;
-    return 0;
-}
+
+int printCallback(void *, int, char **, char **);
 void showMenu();
+
 int main()
 {
 
@@ -25,6 +21,7 @@ int main()
         {
             break;
         }
+        //增
         else if (op == 1)
         {
             string name;
@@ -36,6 +33,7 @@ int main()
             if (db.execute(sql))
                 cout << "添加成功" << endl;
         }
+        //删
         else if (op == 2)
         {
             int id;
@@ -45,26 +43,28 @@ int main()
             if (db.execute(sql))
                 cout << "删除成功" << endl;
         }
+        //改
         else if (op == 3)
         {
             int id;
             double score;
-            cout << "请输入更新学生的编号以及新的成绩: ";
+            cout << "请输入更新学生的编号以及新的成绩: " << endl;
             cin >> id >> score;
             string sql = "UPDATE student SET score = " + to_string(score) + " WHERE id = " + to_string(id) + ";";
             if (db.execute(sql))
                 cout << "更新成功" << endl;
         }
+        //查
         else if (op == 4)
         {
-            cout << "----学生列表----" << endl;
+            cout << "-------学生列表-------" << endl;
             db.execute("SELECT * FROM student;", printCallback);
         }
     }
 
     return 0;
 }
-
+//菜单
 void showMenu()
 {
     cout << "===== Student DB =====" << endl;
@@ -74,4 +74,14 @@ void showMenu()
     cout << "4. List students" << endl;
     cout << "0. Exit" << endl;
     cout << "Please Enter a choise" << endl;
+}
+//回调函数
+int printCallback(void *data, int argc, char **argv, char **azColName)
+{
+    for (int i = 0; i < argc; i++)
+    {
+        cout << azColName[i] << ": " << (argv[i] ? argv[i] : "NULL") << " | ";
+    }
+    cout << endl;
+    return 0;
 }
