@@ -2,6 +2,9 @@
 
 A simple student management system using C++ and SQLite.
 
+## 注
+commit6之前.gitignore文件将`data/student.db`与`studentdb`隐去,在commit7中将文件重新上传到Git仓库
+
 ## Build
 make
 
